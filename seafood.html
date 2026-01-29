@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seafood Azizah</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial Black', Arial, sans-serif;
+            background-color: #1a1a1a;
+            background-image: url('background.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Top Section with Logo and Title */
+        .top-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 100px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .logo-section {
+            flex-shrink: 0;
+        }
+
+        .logo-section img {
+            width: 280px;
+            height: auto;
+            filter: drop-shadow(0 8px 20px rgba(211, 47, 47, 0.5));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 90px;
+            color: white;
+            text-shadow: 4px 4px 8px rgba(0,0,0,0.8);
+            letter-spacing: 5px;
+            line-height: 1.1;
+            margin: 0;
+        }
+
+        .header .food-text {
+            color: #d32f2f;
+            font-style: italic;
+            display: block;
+            font-size: 70px;
+        }
+
+        .header .tagline {
+            color: #ffd54f;
+            font-size: 18px;
+            margin-top: 10px;
+            font-weight: normal;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        /* Menu Item Card */
+        .menu-item {
+            background: linear-gradient(135deg, #d32f2f, #ff5722);
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: 0 8px 20px rgba(211, 47, 47, 0.5);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(211, 47, 47, 0.7);
+        }
+
+        .menu-item-header {
+            background: white;
+            border-radius: 15px 15px 0 0;
+            padding: 10px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .menu-item-header h3 {
+            font-size: 20px;
+            color: #1a1a1a;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .menu-item-image {
+            width: 100%;
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 0 0 15px 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-item-price {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(211, 47, 47, 0.95);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Edit Button */
+        .edit-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .edit-btn:hover {
+            background: white;
+        }
+
+        /* Best Seller Badge */
+        .best-seller-badge {
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #1a1a1a;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.6);
+            border: 3px solid #d32f2f;
+            z-index: 100;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .best-seller-badge::before {
+            content: '⭐';
+            margin-right: 5px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            background: linear-gradient(135deg, #d32f2f, #ff5722);
+            color: white;
+            padding: 20px;
+            border-radius: 50px;
+            font-size: 22px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Fixed Navigation Menu */
+        .nav-menu {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            z-index: 1000;
+            display: flex;
+            gap: 25px;
+            background: linear-gradient(135deg, rgba(211, 47, 47, 0.95), rgba(255, 87, 34, 0.95));
+            padding: 15px 30px;
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(211, 47, 47, 0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: #ffd54f;
+            transform: scale(1.05);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: #ffd54f;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* Responsive for mobile */
+        @media (max-width: 768px) {
+            .top-section {
+                margin-top: 80px;
+                gap: 20px;
+            }
+
+            .logo-section img {
+                width: 180px;
+            }
+
+            .header h1 {
+                font-size: 50px;
+            }
+
+            .header .food-text {
+                font-size: 40px;
+            }
+
+            .header .tagline {
+                font-size: 14px;
+            }
+
+            .nav-menu {
+                left: 10px;
+                right: 10px;
+                top: 10px;
+                gap: 10px;
+                padding: 12px 15px;
+                justify-content: space-between;
+            }
+
+            .nav-menu a {
+                font-size: 11px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-section img {
+                width: 150px;
+            }
+
+            .header h1 {
+                font-size: 40px;
+            }
+
+            .header .food-text {
+                font-size: 32px;
+            }
+        }
+
+        /* Decorative Elements */
+        .decoration {
+            position: fixed;
+            pointer-events: none;
+            opacity: 0.1;
+        }
+
+        .tomato {
+            top: 10%;
+            left: 5%;
+            font-size: 100px;
+        }
+
+        .leaf {
+            top: 15%;
+            right: 5%;
+            font-size: 80px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed Navigation Menu -->
+    <nav class="nav-menu">
+        <a href="index.html">Menu Lauk Utama</a>
+        <a href="seafood.html">Menu Seafood</a>
+        <a href="#minuman">Minuman</a>
+        <a href="#testimoni">Testimoni</a>
+    </nav>
+
+    <!-- Decorative Elements -->
+    <div class="decoration tomato">🌶️</div>
+    <div class="decoration leaf">🌶️</div>
+
+    <div class="container">
+        <!-- Top Section with Logo and Title -->
+        <div class="top-section">
+            <div class="logo-section">
+                <img src="azizah_logo.png" alt="Azizah - Sambal Cobek Mendidih">
+            </div>
+            <div class="header">
+                <h1>
+                    <span class="food-text">Lauk Utama</span>
+                    MENU
+                </h1>
+                <p class="tagline">🌶️ Sensasi Pedasnya Bikin Nagih 🌶️</p>
+            </div>
+        </div>
+
+        <!-- Menu Grid -->
+        <div class="menu-grid" id="menuGrid">
+            <!-- Menu items will be generated by JavaScript -->
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            📍 Jalan Pramuka
+        </div>
+    </div>
+
+    <script>
+        // Default menu data
+        let menuItems = [
+            { name: 'udang', price: 'Rp 65.000', image: 'udang.png', bestSeller: true },
+            { name: 'Ayam Lalapan', price: 'Rp 20.000', image: 'ayam.png', bestSeller: false },
+            { name: 'menu 3', price: 'Rp 65.000', image: 'pizza.png', bestSeller: true },
+            { name: 'menu 4', price: 'Rp 40.000', image: 'ramen.png', bestSeller: false },
+            { name: 'menu 5', price: 'Rp 30.000', image: 'fruit-salad.png', bestSeller: false },
+            { name: 'menu 6', price: 'Rp 55.000', image: 'biryani.png', bestSeller: false },
+            { name: 'menu 7', price: 'Rp 35.000', image: 'sandwich.png', bestSeller: false },
+            { name: 'menu 8', price: 'Rp 30.000', image: 'hotdog.png', bestSeller: false },
+            { name: 'menu 9', price: 'Rp 50.000', image: 'hot-chicken.png', bestSeller: false }
+        ];
+
+        // Render menu items
+        function renderMenu() {
+            const grid = document.getElementById('menuGrid');
+            grid.innerHTML = '';
+
+            menuItems.forEach((item) => {
+                const menuItem = document.createElement('div');
+                menuItem.className = 'menu-item';
+                
+                menuItem.innerHTML = `
+                    ${item.bestSeller ? '<div class="best-seller-badge">Best Seller</div>' : ''}
+                    <div class="menu-item-header">
+                        <h3>${item.name}</h3>
+                    </div>
+                    <div class="menu-item-image" style="background-image: url('${item.image}')">
+                        <div class="menu-item-price">${item.price}</div>
+                    </div>
+                `;
+                
+                grid.appendChild(menuItem);
+            });
+        }
+
+        // Initialize
+        renderMenu();
+    </script>
+</body>
+</html>
